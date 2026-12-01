@@ -25,6 +25,7 @@ const ITEMS: (NavItem & { perm: Perm })[] = [
   { href: "/admin/users", label: "Users and roles", perm: "users.manage" },
   { href: "/admin/orgs", label: "Churches and schools", perm: "orgs.manage" },
   { href: "/admin/keys", label: "Access codes", perm: "keys.manage" },
+  { href: "/admin/print-codes", label: "Print codes", perm: "keys.manage" },
   { href: "/admin/plans", label: "Plans", perm: "plans.manage" },
   { href: "/admin/finance", label: "Payments and access", perm: "finance.view" },
   { href: "/admin/video", label: "Animation (optional)", perm: "media.manage" },

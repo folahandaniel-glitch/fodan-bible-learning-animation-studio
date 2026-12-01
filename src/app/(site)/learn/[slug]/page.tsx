@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ProtectedLesson } from "@/components/protected-lesson";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getLessonForViewer } from "@/server/services/content";
@@ -48,7 +49,7 @@ export default async function LessonPage({ params, searchParams }: P) {
       )}
 
       {lesson.access === "full" && b && (
-        <div className="space-y-6">
+        <ProtectedLesson item={`lesson:${slug}`}><div className="space-y-6">
           <ReviewNotice reviewStatus={lesson.reviewStatus} origin={lesson.origin} />
           {sp.quiz && <Alert tone="warn">{sp.quiz}</Alert>}
           {!!b.objectives?.length && <section className="card card-pad"><h2 className="text-xl font-bold">What we will learn</h2><ul className="mt-2 list-disc space-y-1 pl-5">{b.objectives.map((o) => <li key={o}>{o}</li>)}</ul></section>}
@@ -81,7 +82,7 @@ export default async function LessonPage({ params, searchParams }: P) {
               <ActionForm action={completeLessonAction.bind(null, lesson.lessonIdForQuiz, lesson.slug)} submit={lesson.completed ? "✓ Completed (mark again)" : "Mark lesson complete"} submitClass="btn btn-primary" className="" ><span /></ActionForm>
             </section>
           )}
-        </div>
+        </div></ProtectedLesson>
       )}
     </article>
   );

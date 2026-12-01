@@ -15,6 +15,13 @@
       "when": 1794478367952,
       "tag": "0001_admin_extra_perms",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796124550314,
+      "tag": "0002_download_codes",
+      "breakpoints": true
     }
   ]
 }

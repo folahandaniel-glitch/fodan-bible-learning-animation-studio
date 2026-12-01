@@ -417,3 +417,15 @@ export const videoJobs = pgTable("video_jobs", {
   status: text("status").notNull().default("queued"), attempts: integer("attempts").notNull().default(0), error: text("error"),
   outputAssetId: uuid("output_asset_id"), createdAt: created(),
 });
+
+// ───────────────────────────── print codes: each allows one print of one lesson or story ────────────────────────────
+export const downloadCodes = pgTable("download_codes", {
+  id: id(),
+  codeHash: text("code_hash").notNull().unique(),
+  hint: text("hint").notNull(),
+  note: text("note").notNull().default(""),
+  createdBy: uuid("created_by"),
+  createdAt: created(),
+  usedAt: ts("used_at"),
+  usedItem: text("used_item"),
+});
